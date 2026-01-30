@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Régimen de evaluación y acreditación</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Conceptos centrales del régimen de evaluación y acreditación, definición de evaluación y acreditación, criterios, finalidades y alcances institucionales.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Análisis del impacto del régimen en la trayectoria estudiantil, errores frecuentes en las prácticas evaluativas, equidad, transparencia y consecuencias del incumplimiento.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Situaciones institucionales sobre criterios no alcanzados, solicitudes de acreditación, registro de evaluaciones y decisiones pedagógicas dentro del régimen vigente.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Aplicación práctica de criterios claros, registro sistemático, seguimiento pedagógico y respeto del régimen para asegurar equidad y calidad educativa.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+      // ===== ACTIVIDADES: Régimen de evaluación y acreditación (validaciones simplificadas) ===
+const modules = {
+
+  // ===================== SÍNTESIS =====================
+  sintesis: [
+    {
+      type: 'text',
+      badge: 'Evaluación',
+      title: 'Concepto de evaluación',
+      instruction: 'Explicá qué se entiende por evaluación en el marco institucional.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('evaluacion')) c++;
+        if (v.includes('proceso') || v.includes('sistematico') || v.includes('sistematico')) c++;
+        if (v.includes('valorar') || v.includes('valoracion') || v.includes('medir')) c++;
+        if (v.includes('aprendizajes') || v.includes('desempeno') || v.includes('aprendizaje')) c++;
+        return c >= 2;
+      },
+      tutor: 'Pensá en un proceso sistemático de seguimiento y valoración de los aprendizajes.',
+      explanation: 'La evaluación es un proceso sistemático que permite valorar los aprendizajes y el desempeño del estudiante.' // [file:11]
+    },
+    {
+      type: 'text',
+      badge: 'Acreditación',
+      title: 'Finalidad de la acreditación',
+      instruction: 'Explicá para qué sirve la acreditación dentro del sistema educativo.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneAcr = v.includes('acreditacion');
+        const tieneCert = v.includes('certifica') || v.includes('certificacion') || v.includes('valida');
+        const tieneApr = v.includes('aprendizajes') || v.includes('contenidos') || v.includes('requisitos');
+        const tieneTray = v.includes('trayectoria') || v.includes('espacio curricular') || v.includes('materia');
+        return tieneAcr && tieneCert && (tieneApr || tieneTray);
+      },
+      tutor: 'Pensá en la validación formal de los aprendizajes logrados.',
+      explanation: 'La acreditación certifica el cumplimiento de los aprendizajes requeridos en una trayectoria educativa.' // [file:11]
+    },
+    {
+      type: 'checklist',
+      badge: 'Características',
+      title: 'Características de la evaluación educativa',
+      instruction: 'Seleccioná características propias de la evaluación educativa.',
+      items: [
+        { text: 'Proceso continuo', correct: true },
+        { text: 'Instancia aislada', correct: false },
+        { text: 'Integral', correct: true },
+        { text: 'Formativa', correct: true },
+        { text: 'Arbitraria', correct: false }
+      ],
+      tutor: 'Pensá en acompañar el aprendizaje, no en un solo examen aislado.',
+      explanation: 'La evaluación educativa es un proceso continuo, integral y formativo que acompaña el aprendizaje.' // [file:11]
+    },
+    {
+      type: 'text',
+      badge: 'Régimen',
+      title: 'Función del régimen de evaluación',
+      instruction: 'Explicá la función del régimen de evaluación y acreditación.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneReg = v.includes('regimen');
+        const tieneNormas = v.includes('normas') || v.includes('reglas') || v.includes('criterios');
+        const tieneOrg = v.includes('organiza') || v.includes('orden') || v.includes('marco');
+        const tieneEquidad = v.includes('equidad') || v.includes('justo') || v.includes('igualdad');
+        return tieneReg && tieneNormas && (tieneOrg || tieneEquidad);
+      },
+      tutor: 'Pensá en un marco institucional que ordena cómo se evalúa y acredita.',
+      explanation: 'El régimen establece normas claras para evaluar y acreditar aprendizajes de manera equitativa.' // [file:11]
+    },
+    {
+      type: 'blanks',
+      badge: 'Proceso',
+      title: 'Organización del proceso evaluativo',
+      instruction:
+        'Completá las frases sobre evaluación y acreditación.<br><br>' +
+        '1. La evaluación debe ser ______ y continua.<br>' +
+        '2. La acreditación valida los ______ alcanzados.',
+      blanks: ['sistematica', 'aprendizajes'],
+      tutor: 'Pensá en proceso y resultados.',
+      explanation: 'La evaluación sistemática y continua permite un seguimiento adecuado y la acreditación valida los aprendizajes alcanzados.' // [file:11]
+    },
+    {
+      type: 'text',
+      badge: 'Criterios',
+      title: 'Importancia de criterios claros',
+      instruction: 'Explicá por qué los criterios de evaluación deben ser claros.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneCrit = v.includes('criterios');
+        const tieneClaro = v.includes('claros') || v.includes('claridad') || v.includes('comprensibles');
+        const tieneEquidad = v.includes('equidad') || v.includes('justas') || v.includes('justicia') || v.includes('transparencia');
+        return tieneCrit && tieneClaro && tieneEquidad;
+      },
+      tutor: 'Pensá en transparencia y justicia para todos los estudiantes.',
+      explanation: 'Los criterios claros garantizan evaluaciones justas, transparentes y comprensibles para todos.' // [file:11]
+    },
+    {
+      type: 'checklist',
+      badge: 'Condiciones',
+      title: 'Condiciones para la acreditación',
+      instruction: 'Identificá condiciones necesarias para la acreditación.',
+      items: [
+        { text: 'Cumplimiento de requisitos', correct: true },
+        { text: 'Evaluación continua', correct: true },
+        { text: 'Decisión arbitraria', correct: false },
+        { text: 'Registro institucional', correct: true },
+        { text: 'Seguimiento pedagógico', correct: true }
+      ],
+      tutor: 'Pensá en procesos formales, no en decisiones aisladas.',
+      explanation: 'La acreditación se basa en requisitos cumplidos, evaluación continua, seguimiento pedagógico y registro institucional.' // [file:11]
+    },
+    {
+      type: 'text',
+      badge: 'Rol docente',
+      title: 'Rol del docente en la evaluación',
+      instruction: 'Explicá el rol del docente en el proceso de evaluación.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneDoc = v.includes('docente');
+        const tieneSeg = v.includes('acompa') || v.includes('seguimiento') || v.includes('orienta');
+        const tieneEval = v.includes('evalua') || v.includes('valora') || v.includes('valorar aprendizajes');
+        return tieneDoc && tieneSeg && tieneEval;
+      },
+      tutor: 'Pensá en acompañar, orientar y valorar los aprendizajes.',
+      explanation: 'El docente acompaña, orienta y valora los aprendizajes durante el proceso educativo.' // [file:11]
+    },
+    {
+      type: 'traffic',
+      badge: 'Afirmaciones',
+      title: 'Evaluación y acreditación: conceptos generales',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre evaluación y acreditación.',
+      items: [
+        { text: 'La evaluación es parte del proceso de enseñanza.', color: 'green' },
+        { text: 'La acreditación no requiere registro institucional.', color: 'red' },
+        { text: 'Los criterios claros fortalecen la equidad.', color: 'green' }
+      ],
+      tutor: 'Pensá en el vínculo entre enseñar, evaluar y registrar.',
+      explanation: 'La evaluación forma parte de la enseñanza y la acreditación requiere registro institucional y criterios claros para asegurar equidad.' // [file:11]
+    },
+    {
+      type: 'text',
+      badge: 'Sistema educativo',
+      title: 'Importancia del régimen',
+      instruction: 'Explicá por qué el régimen de evaluación es clave para el sistema educativo.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneReg = v.includes('regimen');
+        const tieneOrg = v.includes('organiza') || v.includes('orden') || v.includes('coherencia');
+        const tieneEquidad = v.includes('equidad') || v.includes('justicia') || v.includes('igualdad');
+        return tieneReg && tieneOrg && tieneEquidad;
+      },
+      tutor: 'Pensá en coherencia institucional y trato equitativo.',
+      explanation: 'El régimen garantiza coherencia, equidad y orden en los procesos educativos.' // [file:11]
+    }
+  ],
+
+  // ===================== ANÁLISIS =====================
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Impacto educativo',
+      title: 'Impacto de la evaluación en la trayectoria',
+      instruction: 'Explicá cómo la evaluación impacta en la trayectoria del estudiante.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneEval = v.includes('evaluacion');
+        const tieneTray = v.includes('trayectoria') || v.includes('recorrido') || v.includes('camino educativo');
+        const tieneImpacto = v.includes('orienta') || v.includes('ajustar ensenanza') || v.includes('acompa');
+        return tieneEval && tieneTray && tieneImpacto;
+      },
+      tutor: 'Pensá en cómo la evaluación orienta y ajusta el aprendizaje.',
+      explanation: 'La evaluación orienta el aprendizaje y permite ajustar la enseñanza según las necesidades del estudiante.' // [file:11]
+    },
+    {
+      type: 'text',
+      badge: 'Acreditación',
+      title: 'Consecuencias institucionales de la acreditación',
+      instruction: 'Explicá por qué la acreditación tiene consecuencias institucionales.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneAcr = v.includes('acreditacion');
+        const tieneVal = v.includes('valida') || v.includes('certifica') || v.includes('reconoce');
+        const tieneCons = v.includes('efectos administrativos') || v.includes('efectos academicos') || v.includes('trayectorias');
+        return tieneAcr && tieneVal && tieneCons;
+      },
+      tutor: 'Pensá en certificaciones, promociones y registros.',
+      explanation: 'La acreditación valida trayectorias y tiene efectos administrativos y académicos para la institución y el estudiante.' // [file:11]
+    },
+    {
+      type: 'checklist',
+      badge: 'Errores',
+      title: 'Errores frecuentes en prácticas evaluativas',
+      instruction: 'Seleccioná errores frecuentes en las prácticas de evaluación.',
+      items: [
+        { text: 'Falta de criterios claros', correct: true },
+        { text: 'Evaluación aislada', correct: true },
+        { text: 'Seguimiento continuo', correct: false },
+        { text: 'Ausencia de registros', correct: true },
+        { text: 'Subjetividad excesiva', correct: true }
+      ],
+      tutor: 'Pensá en prácticas que afectan la equidad y la validez.',
+      explanation: 'La falta de criterios claros, la evaluación aislada, la ausencia de registros y la subjetividad excesiva afectan la equidad y la validez de la evaluación.' // [file:11]
+    },
+    {
+      type: 'text',
+      badge: 'Incumplimiento',
+      title: 'Incumplimiento del régimen',
+      instruction: 'Explicá cómo el incumplimiento del régimen afecta a la institución.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneInc = v.includes('incumplimiento') || v.includes('no respetar el regimen');
+        const tieneCons = v.includes('conflictos') || v.includes('reclamos') || v.includes('perdida de confianza') || v.includes('observaciones');
+        return tieneInc && tieneCons;
+      },
+      tutor: 'Pensá en reclamos de familias, estudiantes y supervisión.',
+      explanation: 'El incumplimiento genera conflictos, reclamos y pérdida de confianza institucional.' // [file:11]
+    },
+    {
+      type: 'blanks',
+      badge: 'Consecuencias',
+      title: 'Evaluación y transparencia',
+      instruction:
+        'Completá las frases sobre consecuencias de malas prácticas evaluativas.<br><br>' +
+        '1. La falta de criterios genera evaluaciones ______.<br>' +
+        '2. La ausencia de registros debilita la ______ institucional.',
+      blanks: ['inequitativas', 'transparencia'],
+      tutor: 'Pensá en equidad y control.',
+      explanation: 'La falta de criterios claros genera evaluaciones inequitativas y la ausencia de registros debilita la transparencia institucional.' // [file:11]
+    },
+    {
+      type: 'text',
+      badge: 'Equidad',
+      title: 'Criterios y equidad',
+      instruction: 'Explicá por qué los criterios evaluativos garantizan equidad.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneCrit = v.includes('criterios');
+        const tieneEqu = v.includes('equidad') || v.includes('igualdad de condiciones') || v.includes('trato justo');
+        const tieneComunes = v.includes('comunes') || v.includes('para todos') || v.includes('mismos criterios');
+        return tieneCrit && tieneEqu && tieneComunes;
+      },
+      tutor: 'Pensá en las mismas reglas para todos los estudiantes.',
+      explanation: 'Los criterios comunes aseguran igualdad de condiciones y un trato justo para todos los estudiantes.' // [file:11]
+    },
+    {
+      type: 'checklist',
+      badge: 'Buenas prácticas',
+      title: 'Buenas prácticas evaluativas',
+      instruction: 'Seleccioná buenas prácticas en la evaluación institucional.',
+      items: [
+        { text: 'Criterios claros', correct: true },
+        { text: 'Seguimiento continuo', correct: true },
+        { text: 'Evaluación arbitraria', correct: false },
+        { text: 'Registro sistemático', correct: true },
+        { text: 'Retroalimentación', correct: true }
+      ],
+      tutor: 'Pensá en prácticas que mejoran la calidad educativa.',
+      explanation: 'Criterios claros, seguimiento continuo, registro sistemático y retroalimentación fortalecen el proceso educativo.' // [file:11]
+    },
+    {
+      type: 'text',
+      badge: 'Decisiones pedagógicas',
+      title: 'Evaluación y decisiones pedagógicas',
+      instruction: 'Explicá cómo la evaluación incide en la toma de decisiones pedagógicas.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneEval = v.includes('evaluacion');
+        const tieneDec = v.includes('decisiones') || v.includes('ajustes') || v.includes('modificar estrategias');
+        const tieneMejora = v.includes('mejora continua') || v.includes('mejorar la ensenanza') || v.includes('orienta la pedagogia');
+        return tieneEval && tieneDec && tieneMejora;
+      },
+      tutor: 'Pensá en usar la información para ajustar la enseñanza.',
+      explanation: 'La evaluación brinda información para ajustar estrategias de enseñanza y favorecer la mejora continua.' // [file:11]
+    },
+    {
+      type: 'traffic',
+      badge: 'Régimen',
+      title: 'Análisis crítico del régimen',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre el régimen de evaluación.',
+      items: [
+        { text: 'La evaluación orienta la enseñanza.', color: 'green' },
+        { text: 'La acreditación es un acto informal.', color: 'red' },
+        { text: 'El registro respalda decisiones institucionales.', color: 'green' }
+      ],
+      tutor: 'Pensá en formalidad, registro y orientación pedagógica.',
+      explanation: 'La evaluación orienta la enseñanza, la acreditación es un acto formal y el registro respalda las decisiones institucionales.' // [file:11]
+    },
+    {
+      type: 'text',
+      badge: 'Calidad',
+      title: 'Régimen y calidad educativa',
+      instruction: 'Explicá por qué el régimen de evaluación y acreditación es fundamental para la calidad educativa.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneReg = v.includes('regimen');
+        const tieneCalidad = v.includes('calidad') || v.includes('mejora') || v.includes('confianza');
+        const tieneCoh = v.includes('coherencia') || v.includes('equidad') || v.includes('orden');
+        return tieneReg && tieneCalidad && tieneCoh;
+      },
+      tutor: 'Pensá en coherencia, equidad y confianza en el sistema.',
+      explanation: 'El régimen garantiza calidad, coherencia y confianza en los procesos educativos.' // [file:11]
+    }
+  ],
+
+  // ===================== ESCENARIOS =====================
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Cursada',
+      title: 'Estudiante que no alcanza criterios',
+      instruction: 'Describí la situación que se presenta cuando un estudiante no alcanza los criterios de evaluación establecidos.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneEst = v.includes('estudiante');
+        const tieneNoAlc = v.includes('no alcanza') || v.includes('no cumple criterios') || v.includes('no logro');
+        const tieneResp = v.includes('revisar criterios') || v.includes('ofrecer recuperacion') || v.includes('acompanamiento') || v.includes('registro del proceso');
+        return tieneEst && tieneNoAlc && tieneResp;
+      },
+      tutor: 'Pensá en acompañamiento, instancias de recuperación y registro.',
+      explanation: 'La situación requiere revisar criterios, ofrecer instancias de acompañamiento y dejar registro del proceso evaluativo.' // [file:11]
+    },
+    {
+      type: 'traffic',
+      badge: 'Decisiones docentes',
+      title: 'Prácticas evaluativas del docente',
+      instruction: 'Marcá en verde las acciones correctas en las decisiones docentes.',
+      items: [
+        { text: 'Aplicar los criterios previamente comunicados.', color: 'green' },
+        { text: 'Modificar criterios sin aviso.', color: 'red' },
+        { text: 'Registrar las instancias evaluativas.', color: 'green' }
+      ],
+      tutor: 'Pensá en equidad, coherencia y registro.',
+      explanation: 'Aplicar criterios comunicados y registrar las evaluaciones garantiza justicia y coherencia.' // [file:11]
+    },
+    {
+      type: 'text',
+      badge: 'Acreditación',
+      title: 'Solicitud sin requisitos',
+      instruction: 'Explicá qué sucede cuando un estudiante solicita acreditación sin cumplir los requisitos.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneSol = v.includes('solicita acreditacion') || v.includes('pide acreditar');
+        const tieneNoReq = v.includes('no cumple requisitos') || v.includes('sin requisitos');
+        const tieneNorma = v.includes('no procede') || v.includes('regimen vigente') || v.includes('normativa');
+        return tieneSol && tieneNoReq && tieneNorma;
+      },
+      tutor: 'Pensá en el marco normativo que define cuándo se acredita.',
+      explanation: 'La acreditación no procede hasta que el estudiante cumpla los requisitos establecidos por el régimen vigente.' // [file:11]
+    },
+    {
+      type: 'checklist',
+      badge: 'Acciones institucionales',
+      title: 'Acciones ante dificultades de acreditación',
+      instruction: 'Seleccioná acciones institucionales adecuadas frente a dificultades de acreditación.',
+      items: [
+        { text: 'Revisar registros', correct: true },
+        { text: 'Ofrecer instancias de recuperación', correct: true },
+        { text: 'Acreditar sin requisitos', correct: false },
+        { text: 'Comunicar criterios', correct: true },
+        { text: 'Respetar normativa', correct: true }
+      ],
+      tutor: 'Pensá en acompañar trayectorias dentro del marco legal.',
+      explanation: 'Las acciones deben respetar el régimen, revisar registros, comunicar criterios y ofrecer instancias de recuperación.' // [file:11]
+    },
+    {
+      type: 'text',
+      badge: 'Registro',
+      title: 'Consecuencias de no registrar evaluaciones',
+      instruction: 'Describí las consecuencias de no registrar correctamente una evaluación.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneNoReg = v.includes('no registrar') || v.includes('sin registro') || v.includes('falta de registro');
+        const tieneCons = v.includes('debilita la validez') || v.includes('conflictos administrativos') || v.includes('reclamos') || v.includes('falta de respaldo');
+        return tieneNoReg && tieneCons;
+      },
+      tutor: 'Pensá en reclamos y validez institucional.',
+      explanation: 'La falta de registro debilita la validez institucional y genera conflictos administrativos.' // [file:11]
+    },
+    {
+      type: 'traffic',
+      badge: 'Prácticas',
+      title: 'Análisis de prácticas evaluativas',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre la práctica evaluativa.',
+      items: [
+        { text: 'El registro respalda decisiones evaluativas.', color: 'green' },
+        { text: 'La evaluación puede realizarse sin criterios.', color: 'red' },
+        { text: 'La acreditación es parte del proceso formal.', color: 'green' }
+      ],
+      tutor: 'Pensá en criterios y registro como base del proceso formal.',
+      explanation: 'El registro respalda las decisiones y la acreditación forma parte del proceso formal definido por el régimen.' // [file:11]
+    },
+    {
+      type: 'text',
+      badge: 'Trayectoria',
+      title: 'Impacto del régimen en la trayectoria',
+      instruction: 'Explicá cómo el régimen de evaluación impacta en la trayectoria del estudiante.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneReg = v.includes('regimen');
+        const tieneTray = v.includes('trayectoria') || v.includes('recorrido');
+        const tieneImpacto = v.includes('orienta') || v.includes('define instancias') || v.includes('acompa');
+        return tieneReg && tieneTray && tieneImpacto;
+      },
+      tutor: 'Pensá en instancias, continuidad y acompañamiento.',
+      explanation: 'El régimen orienta la trayectoria, define instancias y acompaña el aprendizaje del estudiante.' // [file:11]
+    },
+    {
+      type: 'checklist',
+      badge: 'Rol institucional',
+      title: 'Responsabilidades institucionales',
+      instruction: 'Seleccioná responsabilidades institucionales en el proceso evaluativo.',
+      items: [
+        { text: 'Garantizar criterios claros', correct: true },
+        { text: 'Registrar evaluaciones', correct: true },
+        { text: 'Decidir arbitrariamente', correct: false },
+        { text: 'Acompañar trayectorias', correct: true },
+        { text: 'Respetar normativa', correct: true }
+      ],
+      tutor: 'Pensá en equidad y coherencia.',
+      explanation: 'Garantizar criterios claros, registrar, acompañar trayectorias y respetar la normativa asegura coherencia y justicia educativa.' // [file:11]
+    },
+    {
+      type: 'text',
+      badge: 'Incumplimiento',
+      title: 'Impacto institucional del incumplimiento',
+      instruction: 'Explicá el impacto institucional del incumplimiento del régimen de evaluación.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneInc = v.includes('incumplimiento');
+        const tieneCons = v.includes('conflictos') || v.includes('reclamos') || v.includes('perdida de confianza');
+        return tieneInc && tieneCons;
+      },
+      tutor: 'Pensá en la relación con familias, estudiantes y autoridades.',
+      explanation: 'El incumplimiento genera conflictos, reclamos y pérdida de confianza institucional.' // [file:11]
+    },
+    {
+      type: 'traffic',
+      badge: 'Evaluación final',
+      title: 'Régimen evaluativo',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre el régimen evaluativo.',
+      items: [
+        { text: 'Los criterios fortalecen la equidad.', color: 'green' },
+        { text: 'La acreditación es un acto informal.', color: 'red' },
+        { text: 'El régimen organiza la evaluación.', color: 'green' }
+      ],
+      tutor: 'Pensá en reglas claras y organización del proceso.',
+      explanation: 'El régimen organiza la evaluación y, mediante criterios claros, fortalece la equidad educativa.' // [file:11]
+    }
+  ],
+
+  // ===================== PRÁCTICA =====================
+  practica: [
+    {
+      type: 'checklist',
+      badge: 'Criterios',
+      title: 'Criterios para la evaluación',
+      instruction: 'Seleccioná criterios que deben considerarse en la evaluación.',
+      items: [
+        { text: 'Criterios claros', correct: true },
+        { text: 'Seguimiento continuo', correct: true },
+        { text: 'Decisiones arbitrarias', correct: false },
+        { text: 'Registro sistemático', correct: true },
+        { text: 'Comunicación previa', correct: true }
+      ],
+      tutor: 'Pensá en transparencia y continuidad.',
+      explanation: 'Criterios claros, seguimiento, registro y comunicación previa garantizan equidad evaluativa.' // [file:11]
+    },
+    {
+      type: 'text',
+      badge: 'Acreditación práctica',
+      title: 'Aplicación práctica de la acreditación',
+      instruction: 'Explicá cómo se acredita un espacio curricular según el régimen.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneAcr = v.includes('acredita');
+        const tieneReq = v.includes('requisitos') || v.includes('condiciones');
+        const tieneReg = v.includes('regimen') || v.includes('normativa');
+        const tieneRegis = v.includes('registrar') || v.includes('registro formal') || v.includes('acta');
+        return tieneAcr && tieneReq && tieneReg && tieneRegis;
+      },
+      tutor: 'Pensá en requisitos, normativa y registro del resultado.',
+      explanation: 'Se acredita un espacio curricular al cumplir los requisitos establecidos y registrar formalmente el resultado.' // [file:11]
+    },
+    {
+      type: 'blanks',
+      badge: 'Proceso formal',
+      title: 'Organización del proceso evaluativo',
+      instruction:
+        'Completá las frases sobre el proceso evaluativo.<br><br>' +
+        '1. La evaluación debe ser ______ y continua.<br>' +
+        '2. La acreditación requiere ______ institucional.',
+      blanks: ['sistematica', 'registro'],
+      tutor: 'Pensá en proceso y documentación.',
+      explanation: 'La evaluación sistemática y el registro institucional garantizan validez en el proceso.' // [file:11]
+    },
+    {
+      type: 'traffic',
+      badge: 'Buenas prácticas',
+      title: 'Buenas prácticas evaluativas',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre buenas prácticas.',
+      items: [
+        { text: 'Registrar evaluaciones evita conflictos.', color: 'green' },
+        { text: 'Cambiar criterios sin aviso es válido.', color: 'red' },
+        { text: 'La evaluación orienta la enseñanza.', color: 'green' }
+      ],
+      tutor: 'Pensá en coherencia y registro como protección.',
+      explanation: 'Registrar y mantener criterios coherentes fortalece la equidad y evita conflictos.' // [file:11]
+    },
+    {
+      type: 'text',
+      badge: 'Registro',
+      title: 'Importancia del registro evaluativo',
+      instruction: 'Explicá por qué el registro evaluativo es indispensable.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneReg = v.includes('registro');
+        const tieneResp = v.includes('respalda') || v.includes('validez') || v.includes('prueba');
+        const tieneAud = v.includes('auditorias') || v.includes('reclamos') || v.includes('control');
+        return tieneReg && tieneResp && tieneAud;
+      },
+      tutor: 'Pensá en auditorías, reclamos y control institucional.',
+      explanation: 'El registro respalda decisiones y asegura validez institucional.' // [file:11]
+    },
+    {
+      type: 'checklist',
+      badge: 'Requisitos del régimen',
+      title: 'Requisitos del régimen evaluativo',
+      instruction: 'Identificá requisitos del régimen de evaluación y acreditación.',
+      items: [
+        { text: 'Normativa clara', correct: true },
+        { text: 'Criterios definidos', correct: true },
+        { text: 'Decisiones informales', correct: false },
+        { text: 'Registro institucional', correct: true },
+        { text: 'Seguimiento pedagógico', correct: true }
+      ],
+      tutor: 'Pensá en marco formal y coherente.',
+      explanation: 'Normativa clara, criterios definidos, registro institucional y seguimiento pedagógico aseguran coherencia y legalidad.' // [file:11]
+    },
+    {
+      type: 'text',
+      badge: 'Rol docente',
+      title: 'Aplicación del régimen por el docente',
+      instruction: 'Explicá la responsabilidad del docente en la aplicación del régimen evaluativo.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneDoc = v.includes('docente');
+        const tieneResp = v.includes('responsabilidad') || v.includes('garantiza') || v.includes('asegura');
+        const tieneAccion = v.includes('aplica criterios') || v.includes('acompaña trayectorias') || v.includes('registra evaluaciones');
+        return tieneDoc && tieneResp && tieneAccion;
+      },
+      tutor: 'Pensá en criterios, acompañamiento y registro.',
+      explanation: 'El docente aplica criterios, acompaña trayectorias y registra evaluaciones según el régimen.' // [file:11]
+    },
+    {
+      type: 'traffic',
+      badge: 'Control institucional',
+      title: 'Evaluación y control institucional',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre control institucional.',
+      items: [
+        { text: 'La evaluación sin registro pierde validez.', color: 'green' },
+        { text: 'La acreditación no requiere normativa.', color: 'red' },
+        { text: 'El régimen protege a la institución.', color: 'green' }
+      ],
+      tutor: 'Pensá en el régimen como resguardo institucional.',
+      explanation: 'El marco normativo y el registro fortalecen y protegen la gestión educativa.' // [file:11]
+    },
+    {
+      type: 'text',
+      badge: 'Calidad',
+      title: 'Impacto del régimen en la calidad',
+      instruction: 'Explicá cómo el régimen de evaluación impacta en la calidad educativa.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        const tieneReg = v.includes('regimen');
+        const tieneCal = v.includes('calidad') || v.includes('mejora');
+        const tieneCoh = v.includes('coherencia') || v.includes('equidad');
+        return tieneReg && tieneCal && tieneCoh;
+      },
+      tutor: 'Pensá en continuidad, equidad y mejora.',
+      explanation: 'El régimen garantiza coherencia, equidad y calidad en los procesos educativos.' // [file:11]
+    },
+    {
+      type: 'checklist',
+      badge: 'Buenas prácticas finales',
+      title: 'Buenas prácticas en evaluación y acreditación',
+      instruction: 'Seleccioná buenas prácticas en evaluación y acreditación.',
+      items: [
+        { text: 'Criterios claros', correct: true },
+        { text: 'Registro sistemático', correct: true },
+        { text: 'Decisiones arbitrarias', correct: false },
+        { text: 'Retroalimentación', correct: true },
+        { text: 'Respeto del régimen', correct: true }
+      ],
+      tutor: 'Pensá en mejora continua y respeto del marco normativo.',
+      explanation: 'Criterios claros, registro, retroalimentación y respeto del régimen fortalecen la calidad educativa.' // [file:11]
+    }
+  ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
